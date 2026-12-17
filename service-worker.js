@@ -1,4 +1,4 @@
-const CACHE = 'rga-v1';
+const CACHE = 'rga-v2';
 const ASSETS = [
   '/',
   '/index.html',
@@ -9,9 +9,7 @@ const ASSETS = [
 ];
 
 self.addEventListener('install', event => {
-  event.waitUntil(
-    caches.open(CACHE).then(cache => cache.addAll(ASSETS))
-  );
+  event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(ASSETS)));
   self.skipWaiting();
 });
 

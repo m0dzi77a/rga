@@ -8,632 +8,266 @@
 <meta name="theme-color" content="#0d1117">
 <title>RGA Auswertung</title>
 <link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-192.png">
 <script src="https://cdn.plot.ly/plotly-2.27.0.min.js"></script>
 <style>
   :root {
-    --bg: #0d1117;
-    --surface: #161b22;
-    --surface-2: #1c2128;
-    --border: #30363d;
-    --border-strong: #484f58;
-    --text: #e6edf3;
-    --text-muted: #8b949e;
-    --text-dim: #6e7681;
-    --accent: #58a6ff;
-    --accent-dim: #1f6feb;
-    --ok: #3fb950;
-    --warn: #d29922;
-    --fail: #f85149;
-    --info: #58a6ff;
-    --purple: #bc8cff;
+    --bg: #0d1117; --surface: #161b22; --surface-2: #1c2128;
+    --border: #30363d; --border-strong: #484f58;
+    --text: #e6edf3; --text-muted: #8b949e; --text-dim: #6e7681;
+    --accent: #58a6ff; --accent-dim: #1f6feb;
+    --ok: #3fb950; --warn: #d29922; --fail: #f85149; --info: #58a6ff; --purple: #bc8cff;
     --mono: ui-monospace, 'SF Mono', 'Cascadia Code', 'Roboto Mono', Menlo, Consolas, monospace;
     --sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
   }
-
   * { box-sizing: border-box; margin: 0; padding: 0; }
-
   html { -webkit-text-size-adjust: 100%; }
-
   body {
-    font-family: var(--sans);
-    font-size: 14px;
-    line-height: 1.5;
-    background: var(--bg);
-    color: var(--text);
-    padding: 0;
-    -webkit-font-smoothing: antialiased;
-    -moz-osx-font-smoothing: grayscale;
+    font-family: var(--sans); font-size: 14px; line-height: 1.5;
+    background: var(--bg); color: var(--text); padding: 0;
+    -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale;
   }
-
-  /* ---------- Header ---------- */
   .app-header {
-    background: var(--surface);
-    border-bottom: 1px solid var(--border);
-    padding: 16px 20px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    position: sticky;
-    top: 0;
-    z-index: 100;
+    background: var(--surface); border-bottom: 1px solid var(--border);
+    padding: 16px 20px; display: flex; align-items: center; justify-content: space-between;
+    position: sticky; top: 0; z-index: 100;
   }
-
-  .app-header .brand {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-  }
-
+  .app-header .brand { display: flex; align-items: center; gap: 12px; }
   .app-header .brand-mark {
-    width: 32px;
-    height: 32px;
-    border: 1.5px solid var(--accent);
-    border-radius: 4px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-family: var(--mono);
-    font-size: 11px;
-    font-weight: 700;
-    color: var(--accent);
-    letter-spacing: 0.5px;
+    width: 32px; height: 32px; border: 1.5px solid var(--accent); border-radius: 4px;
+    display: flex; align-items: center; justify-content: center;
+    font-family: var(--mono); font-size: 11px; font-weight: 700;
+    color: var(--accent); letter-spacing: 0.5px;
   }
-
-  .app-header h1 {
-    font-size: 16px;
-    font-weight: 600;
-    letter-spacing: -0.01em;
-    color: var(--text);
-  }
-
-  .app-header .subtitle {
-    font-size: 12px;
-    color: var(--text-muted);
-    font-weight: 400;
-  }
-
-  /* ---------- Status bar ---------- */
+  .app-header h1 { font-size: 16px; font-weight: 600; letter-spacing: -0.01em; color: var(--text); }
+  .app-header .subtitle { font-size: 12px; color: var(--text-muted); font-weight: 400; }
   .status-bar {
-    background: var(--surface-2);
-    border-bottom: 1px solid var(--border);
-    padding: 10px 20px;
-    display: flex;
-    align-items: center;
-    gap: 16px;
-    font-size: 12px;
-    color: var(--text-muted);
+    background: var(--surface-2); border-bottom: 1px solid var(--border);
+    padding: 10px 20px; display: flex; align-items: center; gap: 16px;
+    font-size: 12px; color: var(--text-muted);
   }
-
-  .status-item {
-    display: flex;
-    align-items: center;
-    gap: 6px;
-  }
-
+  .status-item { display: flex; align-items: center; gap: 6px; }
   .status-item .label {
-    color: var(--text-dim);
-    font-family: var(--mono);
-    font-size: 11px;
-    text-transform: uppercase;
-    letter-spacing: 0.5px;
+    color: var(--text-dim); font-family: var(--mono); font-size: 11px;
+    text-transform: uppercase; letter-spacing: 0.5px;
   }
-
-  .status-item .value {
-    color: var(--text);
-    font-family: var(--mono);
-    font-size: 12px;
-  }
-
+  .status-item .value { color: var(--text); font-family: var(--mono); font-size: 12px; }
   .status-badge {
-    padding: 2px 8px;
-    border-radius: 3px;
-    font-family: var(--mono);
-    font-size: 11px;
-    font-weight: 600;
-    letter-spacing: 0.3px;
+    padding: 2px 8px; border-radius: 3px; font-family: var(--mono);
+    font-size: 11px; font-weight: 600; letter-spacing: 0.3px;
   }
-
   .status-badge.ok { background: rgba(63,185,80,0.15); color: var(--ok); border: 1px solid rgba(63,185,80,0.3); }
   .status-badge.warn { background: rgba(210,153,34,0.15); color: var(--warn); border: 1px solid rgba(210,153,34,0.3); }
   .status-badge.fail { background: rgba(248,81,73,0.15); color: var(--fail); border: 1px solid rgba(248,81,73,0.3); }
-
-  /* ---------- Main ---------- */
-  .main {
-    max-width: 1200px;
-    margin: 0 auto;
-    padding: 20px;
-  }
-
-  /* ---------- Cards ---------- */
+  .main { max-width: 1200px; margin: 0 auto; padding: 20px; }
   .card {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 6px;
-    margin-bottom: 16px;
-    overflow: hidden;
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 6px; margin-bottom: 16px; overflow: hidden;
   }
-
   .card-header {
-    padding: 12px 16px;
-    border-bottom: 1px solid var(--border);
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
+    padding: 12px 16px; border-bottom: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: space-between;
   }
-
   .card-header h2 {
-    font-size: 13px;
-    font-weight: 600;
-    text-transform: uppercase;
-    letter-spacing: 0.5px;
-    color: var(--text-muted);
-    font-family: var(--mono);
+    font-size: 13px; font-weight: 600; text-transform: uppercase;
+    letter-spacing: 0.5px; color: var(--text-muted); font-family: var(--mono);
   }
-
   .card-header .section-num {
-    font-family: var(--mono);
-    font-size: 11px;
-    color: var(--text-dim);
-    margin-right: 8px;
+    font-family: var(--mono); font-size: 11px; color: var(--text-dim); margin-right: 8px;
   }
-
-  .card-body {
-    padding: 16px;
-  }
-
-  /* ---------- Mode selector ---------- */
-  .mode-selector {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 8px;
-  }
-
+  .card-body { padding: 16px; }
+  .mode-selector { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
   .mode-btn {
-    padding: 12px 16px;
-    border: 1px solid var(--border);
-    border-radius: 4px;
-    background: var(--surface-2);
-    color: var(--text);
-    cursor: pointer;
-    text-align: left;
-    transition: all 0.15s ease;
-    font-family: var(--sans);
+    padding: 12px 16px; border: 1px solid var(--border); border-radius: 4px;
+    background: var(--surface-2); color: var(--text); cursor: pointer;
+    text-align: left; transition: all 0.15s ease; font-family: var(--sans);
   }
-
   .mode-btn:hover { border-color: var(--border-strong); }
-
   .mode-btn.active {
-    border-color: var(--accent);
-    background: rgba(88,166,255,0.1);
+    border-color: var(--accent); background: rgba(88,166,255,0.1);
     box-shadow: inset 0 0 0 1px var(--accent);
   }
-
-  .mode-btn .mode-title {
-    font-size: 13px;
-    font-weight: 600;
-    display: block;
-  }
-
+  .mode-btn .mode-title { font-size: 13px; font-weight: 600; display: block; }
   .mode-btn .mode-desc {
-    font-size: 11px;
-    color: var(--text-muted);
-    font-family: var(--mono);
-    margin-top: 2px;
-    display: block;
+    font-size: 11px; color: var(--text-muted); font-family: var(--mono);
+    margin-top: 2px; display: block;
   }
-
   .mode-btn.active .mode-title { color: var(--accent); }
-
   .mode-hint {
-    font-size: 12px;
-    color: var(--text-muted);
-    margin-top: 12px;
-    padding: 8px 12px;
-    background: var(--surface-2);
-    border-left: 2px solid var(--accent);
-    border-radius: 2px;
-    font-family: var(--mono);
+    font-size: 12px; color: var(--text-muted); margin-top: 12px;
+    padding: 8px 12px; background: var(--surface-2);
+    border-left: 2px solid var(--accent); border-radius: 2px; font-family: var(--mono);
   }
-
-  /* ---------- Dropzone ---------- */
   .dropzone {
-    border: 1.5px dashed var(--border-strong);
-    border-radius: 4px;
-    padding: 32px 16px;
-    text-align: center;
-    cursor: pointer;
-    transition: all 0.15s ease;
-    background: var(--surface-2);
+    border: 1.5px dashed var(--border-strong); border-radius: 4px;
+    padding: 32px 16px; text-align: center; cursor: pointer;
+    transition: all 0.15s ease; background: var(--surface-2);
   }
-
   .dropzone:hover { border-color: var(--accent); background: rgba(88,166,255,0.05); }
   .dropzone.dragover { border-color: var(--accent); background: rgba(88,166,255,0.1); }
-
-  .dropzone .dz-title {
-    font-size: 13px;
-    font-weight: 600;
-    color: var(--text);
-    margin-bottom: 4px;
-  }
-
-  .dropzone .dz-sub {
-    font-size: 12px;
-    color: var(--text-muted);
-    font-family: var(--mono);
-  }
-
-  /* ---------- Tables ---------- */
-  .data-table {
-    width: 100%;
-    border-collapse: collapse;
-    font-size: 13px;
-  }
-
+  .dropzone .dz-title { font-size: 13px; font-weight: 600; color: var(--text); margin-bottom: 4px; }
+  .dropzone .dz-sub { font-size: 12px; color: var(--text-muted); font-family: var(--mono); }
+  .data-table { width: 100%; border-collapse: collapse; font-size: 13px; }
   .data-table th {
-    text-align: left;
-    padding: 8px 12px;
-    font-family: var(--mono);
-    font-size: 11px;
-    font-weight: 600;
-    text-transform: uppercase;
-    letter-spacing: 0.5px;
-    color: var(--text-dim);
-    border-bottom: 1px solid var(--border);
-    background: var(--surface-2);
+    text-align: left; padding: 8px 12px; font-family: var(--mono);
+    font-size: 11px; font-weight: 600; text-transform: uppercase;
+    letter-spacing: 0.5px; color: var(--text-dim);
+    border-bottom: 1px solid var(--border); background: var(--surface-2);
   }
-
   .data-table td {
-    padding: 8px 12px;
-    border-bottom: 1px solid var(--border);
-    font-family: var(--mono);
-    font-size: 12px;
-    color: var(--text);
+    padding: 8px 12px; border-bottom: 1px solid var(--border);
+    font-family: var(--mono); font-size: 12px; color: var(--text);
   }
-
   .data-table tr:last-child td { border-bottom: none; }
   .data-table tr:hover td { background: rgba(88,166,255,0.03); }
-
   .data-table td.num { text-align: right; }
   .data-table th.num { text-align: right; }
-
-  /* ---------- Badges ---------- */
   .badge {
-    display: inline-block;
-    padding: 2px 8px;
-    border-radius: 3px;
-    font-family: var(--mono);
-    font-size: 11px;
-    font-weight: 600;
-    letter-spacing: 0.3px;
-    border: 1px solid transparent;
+    display: inline-block; padding: 2px 8px; border-radius: 3px;
+    font-family: var(--mono); font-size: 11px; font-weight: 600;
+    letter-spacing: 0.3px; border: 1px solid transparent;
   }
-
   .badge-ok { background: rgba(63,185,80,0.12); color: var(--ok); border-color: rgba(63,185,80,0.3); }
   .badge-warn { background: rgba(210,153,34,0.12); color: var(--warn); border-color: rgba(210,153,34,0.3); }
   .badge-fail { background: rgba(248,81,73,0.12); color: var(--fail); border-color: rgba(248,81,73,0.3); }
   .badge-info { background: rgba(88,166,255,0.12); color: var(--info); border-color: rgba(88,166,255,0.3); }
-
-  /* ---------- Summary grid ---------- */
   .summary-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-    gap: 12px;
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px;
   }
-
   .summary-item {
-    background: var(--surface-2);
-    border: 1px solid var(--border);
-    border-radius: 4px;
-    padding: 12px;
+    background: var(--surface-2); border: 1px solid var(--border);
+    border-radius: 4px; padding: 12px;
   }
-
   .summary-item .s-label {
-    font-family: var(--mono);
-    font-size: 10px;
-    text-transform: uppercase;
-    letter-spacing: 0.5px;
-    color: var(--text-dim);
-    margin-bottom: 4px;
+    font-family: var(--mono); font-size: 10px; text-transform: uppercase;
+    letter-spacing: 0.5px; color: var(--text-dim); margin-bottom: 4px;
   }
-
   .summary-item .s-value {
-    font-family: var(--mono);
-    font-size: 18px;
-    font-weight: 600;
-    color: var(--text);
+    font-family: var(--mono); font-size: 18px; font-weight: 600; color: var(--text);
   }
-
   .summary-item .s-value.ok { color: var(--ok); }
   .summary-item .s-value.warn { color: var(--warn); }
   .summary-item .s-value.fail { color: var(--fail); }
-
-  /* ---------- Compound cards ---------- */
   .compound-card {
-    border: 1px solid var(--border);
-    border-left: 3px solid var(--purple);
-    border-radius: 4px;
-    padding: 10px 14px;
-    margin-bottom: 8px;
-    background: var(--surface-2);
+    border: 1px solid var(--border); border-left: 3px solid var(--purple);
+    border-radius: 4px; padding: 10px 14px; margin-bottom: 8px; background: var(--surface-2);
   }
-
   .compound-card.high { border-left-color: var(--fail); }
   .compound-card.medium { border-left-color: var(--warn); }
   .compound-card.low { border-left-color: var(--info); }
-
   .compound-header {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    margin-bottom: 4px;
+    display: flex; align-items: center; justify-content: space-between; margin-bottom: 4px;
   }
-
-  .compound-name {
-    font-size: 13px;
-    font-weight: 600;
-    color: var(--text);
-  }
-
+  .compound-name { font-size: 13px; font-weight: 600; color: var(--text); }
   .compound-formula {
-    font-family: var(--mono);
-    font-size: 11px;
-    color: var(--text-muted);
-    margin-left: 6px;
-    font-weight: 400;
+    font-family: var(--mono); font-size: 11px; color: var(--text-muted);
+    margin-left: 6px; font-weight: 400;
   }
-
   .compound-meta {
-    font-family: var(--mono);
-    font-size: 11px;
-    color: var(--text-muted);
-    margin-bottom: 6px;
+    font-family: var(--mono); font-size: 11px; color: var(--text-muted); margin-bottom: 6px;
   }
-
   .compound-fragments {
-    font-family: var(--mono);
-    font-size: 11px;
-    color: var(--text);
-    background: var(--bg);
-    padding: 6px 8px;
-    border-radius: 3px;
-    border: 1px solid var(--border);
-    overflow-x: auto;
-    white-space: nowrap;
+    font-family: var(--mono); font-size: 11px; color: var(--text);
+    background: var(--bg); padding: 6px 8px; border-radius: 3px;
+    border: 1px solid var(--border); overflow-x: auto; white-space: nowrap;
   }
-
-  /* ---------- Peak list ---------- */
+  .compound-fragments .hit-over {
+    color: var(--fail); font-weight: 700;
+  }
+  .compound-actions {
+    margin-top: 8px; display: flex; gap: 6px; flex-wrap: wrap;
+  }
+  .btn-small {
+    padding: 4px 10px; border: 1px solid var(--border); border-radius: 3px;
+    background: var(--bg); color: var(--text-muted); font-family: var(--mono);
+    font-size: 10px; cursor: pointer; text-transform: uppercase; letter-spacing: 0.3px;
+  }
+  .btn-small:hover { border-color: var(--accent); color: var(--accent); }
   .peak-list {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
-    gap: 8px;
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 8px;
   }
-
   .peak-item {
-    background: var(--surface-2);
-    border: 1px solid var(--border);
-    border-radius: 4px;
-    padding: 8px 10px;
-    font-family: var(--mono);
-    font-size: 11px;
+    background: var(--surface-2); border: 1px solid var(--border);
+    border-radius: 4px; padding: 8px 10px; font-family: var(--mono); font-size: 11px;
   }
-
-  .peak-item .p-mass {
-    font-size: 13px;
-    font-weight: 600;
-    color: var(--text);
-  }
-
-  .peak-item .p-value {
-    color: var(--accent);
-    margin-top: 2px;
-  }
-
-  .peak-item .p-prom {
-    color: var(--text-muted);
-    margin-top: 2px;
-    font-size: 10px;
-  }
-
-  /* ---------- Trend ---------- */
+  .peak-item .p-mass { font-size: 13px; font-weight: 600; color: var(--text); }
+  .peak-item .p-value { color: var(--accent); margin-top: 2px; }
+  .peak-item .p-prom { color: var(--text-muted); margin-top: 2px; font-size: 10px; }
   .trend-item {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 8px 12px;
-    border-bottom: 1px solid var(--border);
-    font-family: var(--mono);
-    font-size: 12px;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 8px 12px; border-bottom: 1px solid var(--border);
+    font-family: var(--mono); font-size: 12px;
   }
-
   .trend-item:last-child { border-bottom: none; }
-
-  .trend-mass {
-    font-weight: 600;
-    color: var(--text);
-    min-width: 70px;
-  }
-
-  .trend-direction {
-    font-weight: 600;
-    min-width: 120px;
-  }
-
+  .trend-mass { font-weight: 600; color: var(--text); min-width: 70px; }
+  .trend-direction { font-weight: 600; min-width: 120px; }
   .trend-direction.up { color: var(--fail); }
   .trend-direction.down { color: var(--ok); }
   .trend-direction.stable { color: var(--text-muted); }
-
-  .trend-values {
-    color: var(--text-muted);
-    font-size: 11px;
-    text-align: right;
-  }
-
-  /* ---------- Buttons ---------- */
+  .trend-values { color: var(--text-muted); font-size: 11px; text-align: right; }
   .btn {
-    padding: 8px 16px;
-    border: 1px solid var(--border);
-    border-radius: 4px;
-    background: var(--surface-2);
-    color: var(--text);
-    font-family: var(--sans);
-    font-size: 13px;
-    font-weight: 500;
-    cursor: pointer;
-    transition: all 0.15s ease;
+    padding: 8px 16px; border: 1px solid var(--border); border-radius: 4px;
+    background: var(--surface-2); color: var(--text); font-family: var(--sans);
+    font-size: 13px; font-weight: 500; cursor: pointer; transition: all 0.15s ease;
   }
-
   .btn:hover { border-color: var(--border-strong); background: var(--surface); }
-
-  .btn-primary {
-    background: var(--accent-dim);
-    border-color: var(--accent-dim);
-    color: white;
-  }
-
+  .btn-primary { background: var(--accent-dim); border-color: var(--accent-dim); color: white; }
   .btn-primary:hover { background: var(--accent); border-color: var(--accent); }
-
-  .btn-group {
-    display: flex;
-    gap: 8px;
-    flex-wrap: wrap;
-  }
-
-  /* ---------- Threshold controls ---------- */
+  .btn-group { display: flex; gap: 8px; flex-wrap: wrap; }
   .threshold-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-    gap: 12px;
-    margin-bottom: 12px;
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 12px; margin-bottom: 12px;
   }
-
-  .threshold-item {
-    display: flex;
-    flex-direction: column;
-    gap: 4px;
-  }
-
+  .threshold-item { display: flex; flex-direction: column; gap: 4px; }
   .threshold-item label {
-    font-family: var(--mono);
-    font-size: 11px;
-    color: var(--text-muted);
-    text-transform: uppercase;
-    letter-spacing: 0.3px;
+    font-family: var(--mono); font-size: 11px; color: var(--text-muted);
+    text-transform: uppercase; letter-spacing: 0.3px;
   }
-
   .threshold-item input {
-    padding: 6px 10px;
-    border: 1px solid var(--border);
-    border-radius: 4px;
-    background: var(--bg);
-    color: var(--text);
-    font-family: var(--mono);
-    font-size: 12px;
-    width: 100%;
+    padding: 6px 10px; border: 1px solid var(--border); border-radius: 4px;
+    background: var(--bg); color: var(--text); font-family: var(--mono); font-size: 12px; width: 100%;
   }
-
   .threshold-item input:focus {
-    outline: none;
-    border-color: var(--accent);
+    outline: none; border-color: var(--accent);
     box-shadow: 0 0 0 2px rgba(88,166,255,0.2);
   }
-
-  /* ---------- File inputs ---------- */
-  .file-input-row {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    margin-bottom: 12px;
-  }
-
+  .file-input-row { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
   .file-input-row input[type="file"] {
-    font-family: var(--mono);
-    font-size: 12px;
-    color: var(--text-muted);
+    font-family: var(--mono); font-size: 12px; color: var(--text-muted);
   }
-
   .file-input-row input[type="file"]::file-selector-button {
-    padding: 6px 12px;
-    border: 1px solid var(--border);
-    border-radius: 4px;
-    background: var(--surface-2);
-    color: var(--text);
-    font-family: var(--sans);
-    font-size: 12px;
-    font-weight: 500;
-    cursor: pointer;
-    margin-right: 8px;
+    padding: 6px 12px; border: 1px solid var(--border); border-radius: 4px;
+    background: var(--surface-2); color: var(--text); font-family: var(--sans);
+    font-size: 12px; font-weight: 500; cursor: pointer; margin-right: 8px;
   }
-
-  .file-input-row input[type="file"]::file-selector-button:hover {
-    border-color: var(--accent);
-  }
-
-  /* ---------- Hint / info ---------- */
-  .hint {
-    font-size: 12px;
-    color: var(--text-muted);
-    line-height: 1.5;
-    margin-top: 8px;
-  }
-
-  details {
-    margin-top: 8px;
-  }
-
+  .file-input-row input[type="file"]::file-selector-button:hover { border-color: var(--accent); }
+  .hint { font-size: 12px; color: var(--text-muted); line-height: 1.5; margin-top: 8px; }
+  details { margin-top: 8px; }
   details summary {
-    cursor: pointer;
-    font-family: var(--mono);
-    font-size: 11px;
-    color: var(--accent);
-    text-transform: uppercase;
-    letter-spacing: 0.3px;
-    user-select: none;
+    cursor: pointer; font-family: var(--mono); font-size: 11px;
+    color: var(--accent); text-transform: uppercase; letter-spacing: 0.3px; user-select: none;
   }
-
   details summary:hover { color: var(--info); }
-
   details[open] summary { margin-bottom: 8px; }
-
-  /* ---------- Plot ---------- */
-  #plot {
-    width: 100%;
-    height: 400px;
-    background: var(--bg);
-    border-radius: 4px;
-  }
-
+  #plot { width: 100%; height: 400px; background: var(--bg); border-radius: 4px; }
+  #trendPlot { width: 100%; height: 300px; background: var(--bg); border-radius: 4px; margin-bottom: 12px; }
+  #diffPlot { width: 100%; height: 300px; background: var(--bg); border-radius: 4px; margin-top: 12px; }
   .legend {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 16px;
-    margin-top: 12px;
-    padding-top: 12px;
-    border-top: 1px solid var(--border);
-    font-family: var(--mono);
-    font-size: 11px;
-    color: var(--text-muted);
+    display: flex; flex-wrap: wrap; gap: 16px; margin-top: 12px;
+    padding-top: 12px; border-top: 1px solid var(--border);
+    font-family: var(--mono); font-size: 11px; color: var(--text-muted);
   }
-
-  .legend-item {
-    display: flex;
-    align-items: center;
-    gap: 6px;
-  }
-
-  .dot {
-    width: 10px;
-    height: 10px;
-    border-radius: 2px;
-    display: inline-block;
-  }
-
-  /* ---------- Status text ---------- */
+  .legend-item { display: flex; align-items: center; gap: 6px; }
+  .dot { width: 10px; height: 10px; border-radius: 2px; display: inline-block; }
   .status-ok { color: var(--ok); font-weight: 600; }
   .status-warn { color: var(--warn); font-weight: 600; }
   .status-fail { color: var(--fail); font-weight: 600; }
   .status-muted { color: var(--text-muted); }
-
-  /* ---------- Responsive ---------- */
+  .comparison-info {
+    font-family: var(--mono); font-size: 11px; color: var(--text-muted);
+    padding: 8px 12px; background: var(--surface-2); border-radius: 4px;
+    border-left: 2px solid var(--warn); margin-bottom: 12px;
+  }
   @media (max-width: 640px) {
     .main { padding: 12px; }
     .app-header { padding: 12px 16px; }
@@ -644,8 +278,6 @@
     .app-header h1 { font-size: 14px; }
     .app-header .subtitle { display: none; }
   }
-
-  /* ---------- Print ---------- */
   @media print {
     body { background: white; color: black; }
     .card { border-color: #ccc; background: white; }
@@ -656,7 +288,6 @@
 </head>
 <body>
 
-<!-- ============ HEADER ============ -->
 <header class="app-header">
   <div class="brand">
     <div class="brand-mark">RGA</div>
@@ -667,7 +298,6 @@
   </div>
 </header>
 
-<!-- ============ STATUS BAR ============ -->
 <div class="status-bar" id="statusBar">
   <div class="status-item">
     <span class="label">Messung</span>
@@ -683,14 +313,10 @@
   </div>
 </div>
 
-<!-- ============ MAIN ============ -->
 <main class="main">
 
-  <!-- 01 Messungsart -->
   <section class="card">
-    <div class="card-header">
-      <h2><span class="section-num">01</span>Messungsart</h2>
-    </div>
+    <div class="card-header"><h2><span class="section-num">01</span>Messungsart</h2></div>
     <div class="card-body">
       <div class="mode-selector">
         <button class="mode-btn active" data-mode="cold" id="btnCold">
@@ -702,118 +328,85 @@
           <span class="mode-desc">&gt;50 amu: &lt; 3×10⁻⁹ mBar</span>
         </button>
       </div>
-      <div class="mode-hint" id="modeHint">
-        Kalte Messung: Grenzwert für Massen &gt; 50 amu ist 2×10⁻¹⁰ mBar.
-      </div>
+      <div class="mode-hint" id="modeHint">Kalte Messung: Grenzwert für Massen &gt; 50 amu ist 2×10⁻¹⁰ mBar.</div>
     </div>
   </section>
 
-  <!-- 02 Datei -->
   <section class="card">
-    <div class="card-header">
-      <h2><span class="section-num">02</span>Datendatei</h2>
-    </div>
+    <div class="card-header"><h2><span class="section-num">02</span>Datendatei</h2></div>
     <div class="card-body">
       <div class="dropzone" id="dropzone">
         <div class="dz-title">Data.txt hier ablegen</div>
         <div class="dz-sub">oder klicken zum Auswählen · MKS ASCII Format</div>
         <input type="file" id="fileInput" accept=".txt" hidden>
       </div>
+      <div style="margin-top:16px;">
+        <h3 style="font-size:12px; font-family:var(--mono); text-transform:uppercase; letter-spacing:0.5px; color:var(--text-muted); margin-bottom:8px;">Vergleichsdatei (optional)</h3>
+        <div class="file-input-row">
+          <input type="file" id="comparisonUpload" accept=".txt">
+          <button class="btn-small" id="btnClearComparison" style="display:none;">Vergleich entfernen</button>
+        </div>
+        <div id="comparisonInfo" class="comparison-info" style="display:none;"></div>
+      </div>
     </div>
   </section>
 
-  <!-- 03 Ergebnis -->
   <section class="card" id="summary" style="display:none;">
-    <div class="card-header">
-      <h2><span class="section-num">03</span>Ergebnisübersicht</h2>
-    </div>
-    <div class="card-body">
-      <div id="summaryContent"></div>
-    </div>
+    <div class="card-header"><h2><span class="section-num">03</span>Ergebnisübersicht</h2></div>
+    <div class="card-body"><div id="summaryContent"></div></div>
   </section>
 
-  <!-- 04 Peaks -->
   <section class="card" id="peaksCard" style="display:none;">
-    <div class="card-header">
-      <h2><span class="section-num">04</span>Peak-Erkennung</h2>
-    </div>
+    <div class="card-header"><h2><span class="section-num">04</span>Peak-Erkennung</h2></div>
     <div class="card-body">
       <div id="peaksContent"></div>
-      <details>
-        <summary>Methodik</summary>
-        <div class="hint">
-          Ein Peak gilt als erkannt, wenn sein Wert um mindestens den Faktor
-          „Prominenz-Schwelle" über dem lokalen Untergrund liegt (Median der
-          ±3 Nachbarmassen) und er ein lokales Maximum ist. Die Prominenz ist
-          das Verhältnis Peak/Untergrund.
-        </div>
+      <details><summary>Methodik</summary>
+        <div class="hint">Ein Peak gilt als erkannt, wenn sein Wert um mindestens den Faktor „Prominenz-Schwelle" über dem lokalen Untergrund liegt (Median der ±3 Nachbarmassen) und er ein lokales Maximum ist. Die Prominenz ist das Verhältnis Peak/Untergrund.</div>
       </details>
     </div>
   </section>
 
-  <!-- 05 Chemische Zuordnung -->
   <section class="card" id="compoundsCard" style="display:none;">
-    <div class="card-header">
-      <h2><span class="section-num">05</span>Chemische Zuordnung</h2>
-    </div>
+    <div class="card-header"><h2><span class="section-num">05</span>Chemische Zuordnung</h2></div>
     <div class="card-body">
       <div id="compoundsContent"></div>
-      <details>
-        <summary>Methodik</summary>
-        <div class="hint">
-          Die App vergleicht die gemessenen Massen mit charakteristischen
-          Fragmentmustern bekannter Restgase. Ein Kandidat gilt als „erhöht",
-          wenn mehrere seiner Hauptfragmente gleichzeitig über dem lokalen
-          Untergrund liegen. Die Zuordnung ist eine Heuristik – für verbindliche
-          Aussagen ist eine Kalibrierung oder NIST-Bibliothekssuche nötig.
-          Isotopenkorrektur (¹³C, ¹⁸O, ³⁴S) wird auf die Kandidaten angewendet.
-        </div>
+      <details><summary>Methodik</summary>
+        <div class="hint">Die App vergleicht die gemessenen Massen mit charakteristischen Fragmentmustern bekannter Restgase. Ein Kandidat gilt als „erhöht", wenn mehrere seiner Hauptfragmente gleichzeitig über dem lokalen Untergrund liegen. Die Zuordnung ist eine Heuristik – für verbindliche Aussagen ist eine Kalibrierung oder NIST-Bibliothekssuche nötig. Isotopenkorrektur (¹³C, ¹⁸O, ³⁴S) wird auf die Kandidaten angewendet. Korrelationen werden nur angezeigt, wenn mindestens ein Fragment den Spezifikationsgrenzwert überschreitet.</div>
       </details>
     </div>
   </section>
 
-  <!-- 06 Trend -->
   <section class="card" id="trendCard" style="display:none;">
-    <div class="card-header">
-      <h2><span class="section-num">06</span>Trend über Scans</h2>
-    </div>
-    <div class="card-body">
-      <div id="trendContent"></div>
-    </div>
+    <div class="card-header"><h2><span class="section-num">06</span>Trend über Scans</h2></div>
+    <div class="card-body"><div id="trendContent"></div></div>
   </section>
 
-  <!-- 07 Massenspektrum -->
   <section class="card" id="plotCard" style="display:none;">
-    <div class="card-header">
-      <h2><span class="section-num">07</span>Massenspektrum</h2>
-    </div>
+    <div class="card-header"><h2><span class="section-num">07</span>Massenspektrum</h2></div>
     <div class="card-body">
       <div id="plot"></div>
+      <div id="diffPlot" style="display:none;"></div>
       <div class="legend">
         <div class="legend-item"><span class="dot" style="background:var(--accent)"></span>OK</div>
         <div class="legend-item"><span class="dot" style="background:var(--warn)"></span>um 55 amu</div>
         <div class="legend-item"><span class="dot" style="background:var(--fail)"></span>Grenzwert verletzt</div>
         <div class="legend-item"><span class="dot" style="background:var(--purple)"></span>chemisch auffällig</div>
         <div class="legend-item"><span class="dot" style="background:var(--ok)"></span>Peak erkannt</div>
+        <div class="legend-item"><span class="dot" style="background:rgba(210,153,34,0.5)"></span>Vergleich</div>
+      </div>
+      <div style="margin-top:12px;">
+        <button class="btn-small" id="btnToggleDiff" style="display:none;">Differenz anzeigen</button>
       </div>
     </div>
   </section>
 
-  <!-- 08 Verletzungen -->
   <section class="card" id="tableCard" style="display:none;">
-    <div class="card-header">
-      <h2><span class="section-num">08</span>Grenzwertverletzungen</h2>
-    </div>
-    <div class="card-body">
-      <div id="tableContent"></div>
-    </div>
+    <div class="card-header"><h2><span class="section-num">08</span>Grenzwertverletzungen</h2></div>
+    <div class="card-body"><div id="tableContent"></div></div>
   </section>
 
-  <!-- 09 Export -->
   <section class="card" id="exportCard" style="display:none;">
-    <div class="card-header">
-      <h2><span class="section-num">09</span>Export</h2>
-    </div>
+    <div class="card-header"><h2><span class="section-num">09</span>Export</h2></div>
     <div class="card-body">
       <div class="btn-group">
         <button class="btn btn-primary" id="btnCSV">CSV exportieren</button>
@@ -822,13 +415,9 @@
     </div>
   </section>
 
-  <!-- 10 Bibliothek & Schwellwerte -->
   <section class="card">
-    <div class="card-header">
-      <h2><span class="section-num">10</span>Bibliothek &amp; Schwellwerte</h2>
-    </div>
+    <div class="card-header"><h2><span class="section-num">10</span>Bibliothek &amp; Schwellwerte</h2></div>
     <div class="card-body">
-
       <p id="libStatus" class="hint" style="margin-top:0;">Lade...</p>
 
       <h3 style="font-size:12px; font-family:var(--mono); text-transform:uppercase; letter-spacing:0.5px; color:var(--text-muted); margin:16px 0 8px;">Globale Schwellwerte</h3>
@@ -849,31 +438,18 @@
       <button class="btn" id="btnApplyThresholds">Schwellwerte anwenden</button>
 
       <h3 style="font-size:12px; font-family:var(--mono); text-transform:uppercase; letter-spacing:0.5px; color:var(--text-muted); margin:20px 0 8px;">Bibliothek laden (JSON)</h3>
-      <div class="file-input-row">
-        <input type="file" id="libUpload" accept=".json">
-      </div>
-      <div class="hint">
-        JSON-Format: {"compounds":[{"name":"...","formula":"...","masses":{...},"category":"...","enabled":true,"detectionLimit":...,"backgroundFactor":...}]}
-      </div>
+      <div class="file-input-row"><input type="file" id="libUpload" accept=".json"></div>
+      <div class="hint">JSON-Format: {"compounds":[{"name":"...","formula":"...","masses":{...},"category":"...","enabled":true,"detectionLimit":...,"backgroundFactor":...}]}</div>
 
       <h3 style="font-size:12px; font-family:var(--mono); text-transform:uppercase; letter-spacing:0.5px; color:var(--text-muted); margin:20px 0 8px;">NIST / MassBank MSP-Import</h3>
-      <div class="file-input-row">
-        <input type="file" id="mspUpload" accept=".msp,.txt">
-      </div>
-      <div class="hint">
-        Lädt eine MSP-Datei (NIST MS Search, MassBank, MoNA). Die Spektren werden
-        in die interne Bibliothek konvertiert. Der Import ersetzt die aktuelle Bibliothek.
-      </div>
-
+      <div class="file-input-row"><input type="file" id="mspUpload" accept=".msp,.txt"></div>
+      <div class="hint">Lädt eine MSP-Datei (NIST MS Search, MassBank, MoNA). Die Spektren werden in die interne Bibliothek konvertiert. Der Import ersetzt die aktuelle Bibliothek.</div>
     </div>
   </section>
 
 </main>
 
 <script>
-// ============================================================
-// 0. FALLBACK-BIBLIOTHEK
-// ============================================================
 const FALLBACK_COMPOUNDS = [
   { name: 'Wasser', formula: 'H2O', masses: { 18: 1.0, 17: 0.25, 16: 0.02 }, category: 'gas' },
   { name: 'Stickstoff', formula: 'N2', masses: { 28: 1.0, 14: 0.07 }, category: 'luft' },
@@ -894,60 +470,39 @@ const FALLBACK_COMPOUNDS = [
   { name: 'Toluol', formula: 'C7H8', masses: { 91: 1.0, 92: 0.75, 65: 0.15, 39: 0.10 }, category: 'solvent' },
   { name: 'Xylol', formula: 'C8H10', masses: { 91: 1.0, 106: 0.45, 105: 0.20, 77: 0.10 }, category: 'solvent' },
   { name: 'Chloroform', formula: 'CHCl3', masses: { 83: 1.0, 85: 0.65, 87: 0.10, 47: 0.15 }, category: 'solvent' },
-  { name: 'Acetonitril', formula: 'C2H3N', masses: { 41: 1.0, 40: 0.55, 39: 0.15, 26: 0.10 }, category: 'solvent' }
+  { name: 'Acetonitril', formula: 'C2H3N', masses: { 41: 1.0, 40: 0.55, 39: 0.15, 26: 0.10 }, category: 'solvent' },
+  { name: 'Mechanisches Pumpenöl (Mineralöl)', formula: 'CnH2n+2', masses: { 43: 1.0, 41: 0.91, 57: 0.73, 55: 0.64, 71: 0.20, 39: 0.19 }, category: 'oil', detectionLimit: 5e-11, backgroundFactor: 5 },
+  { name: 'Silikonöl (PDMS, DC-704/705)', formula: 'PDMS', masses: { 73: 1.0, 147: 0.35, 207: 0.15, 281: 0.08, 355: 0.04 }, category: 'oil', detectionLimit: 1e-11, backgroundFactor: 6 },
+  { name: 'PFPE (Fomblin/Krytox)', formula: 'PFPE', masses: { 69: 1.0, 47: 0.45, 97: 0.30, 118: 0.15, 119: 0.15, 168: 0.08 }, category: 'oil', detectionLimit: 1e-11, backgroundFactor: 6 },
+  { name: 'Apiezon / Vakuumfett (Kohlenwasserstoff)', formula: 'CnH2n+2', masses: { 57: 1.0, 43: 0.85, 55: 0.70, 41: 0.65, 29: 0.40, 27: 0.30 }, category: 'oil', detectionLimit: 5e-11, backgroundFactor: 5 }
 ];
-
 let COMPOUNDS = FALLBACK_COMPOUNDS.slice();
+let THRESHOLDS = { peakProminence: 5, minIntensity: 1e-12, confidence: 0.5 };
 
-// ============================================================
-// 1. GLOBALE SCHWELLWERTE
-// ============================================================
-let THRESHOLDS = {
-  peakProminence: 5,
-  minIntensity: 1e-12,
-  confidence: 0.5
-};
-
-// ============================================================
-// 2. PARSER
-// ============================================================
 function parseMKS(text) {
   const lines = text.split(/\r?\n/);
-
   let scanHeaderIdx = -1;
   for (let i = 0; i < lines.length; i++) {
-    if (/^"Time"\s*,\s*"Scan"/.test(lines[i].trim())) {
-      scanHeaderIdx = i;
-      break;
-    }
+    if (/^"Time"\s*,\s*"Scan"/.test(lines[i].trim())) { scanHeaderIdx = i; break; }
   }
   if (scanHeaderIdx === -1) throw new Error('Scan-Header nicht gefunden');
-
-  const headerCols = lines[scanHeaderIdx]
-    .split(',')
-    .map(s => s.trim().replace(/^"|"$/g, ''));
-
+  const headerCols = lines[scanHeaderIdx].split(',').map(s => s.trim().replace(/^"|"$/g, ''));
   const masses = [];
   for (let i = 2; i < headerCols.length; i++) {
     const m = headerCols[i].match(/Mass\s+([\d.]+)/i);
     if (m) masses.push(parseFloat(m[1]));
   }
   if (!masses.length) throw new Error('Keine Massen im Header gefunden');
-
   const scans = [];
   for (let i = scanHeaderIdx + 1; i < lines.length; i++) {
     const raw = lines[i].trim();
     if (!raw || !raw.startsWith('"')) continue;
-
     const vals = raw.split(',').map(s => s.trim().replace(/^"|"$/g, ''));
     while (vals.length && vals[vals.length - 1] === '') vals.pop();
-
     if (vals.length < 2 + masses.length) continue;
-
     const time = vals[0];
     const scan = parseInt(vals[1], 10);
     if (isNaN(scan)) continue;
-
     const pressures = [];
     let valid = true;
     for (let j = 0; j < masses.length; j++) {
@@ -956,17 +511,12 @@ function parseMKS(text) {
       pressures.push(v);
     }
     if (!valid) continue;
-
     scans.push({ time, scan, pressures });
   }
-
   if (!scans.length) throw new Error('Keine gültigen Scan-Daten gefunden');
   return { masses, scans };
 }
 
-// ============================================================
-// 3. SPEZIFIKATION
-// ============================================================
 const SPEC = {
   cold: { label: 'Kalte Messung', highMassMin: 50, highMassLimit: 2e-10, globalLimit: null },
   warm: { label: 'Warme Messung', highMassMin: 50, highMassLimit: 3e-9, globalLimit: null }
@@ -977,21 +527,17 @@ function checkSpec(parsed, mode) {
   const { masses, scans } = parsed;
   const violations = [];
   const seen = new Set();
-
   for (const scan of scans) {
     for (let i = 0; i < masses.length; i++) {
       const mass = masses[i];
       const p = scan.pressures[i];
       let limit = null, reason = null;
-
       if (spec.globalLimit && p >= spec.globalLimit) {
-        limit = spec.globalLimit;
-        reason = `global (${spec.globalLimit.toExponential(1)})`;
+        limit = spec.globalLimit; reason = `global (${spec.globalLimit.toExponential(1)})`;
       }
       if (spec.highMassLimit && mass > spec.highMassMin && p >= spec.highMassLimit) {
         if (!limit || spec.highMassLimit < limit) {
-          limit = spec.highMassLimit;
-          reason = `>${spec.highMassMin} amu (${spec.highMassLimit.toExponential(1)})`;
+          limit = spec.highMassLimit; reason = `>${spec.highMassMin} amu (${spec.highMassLimit.toExponential(1)})`;
         }
       }
       if (limit !== null) {
@@ -1006,14 +552,10 @@ function checkSpec(parsed, mode) {
   return violations;
 }
 
-// ============================================================
-// 4. PEAK-ERKENNUNG
-// ============================================================
 function detectPeaks(parsed, mode) {
   const { masses, scans } = parsed;
   const scan = scans[scans.length - 1];
   const p = scan.pressures;
-
   function localBackground(idx) {
     const neighbors = [];
     for (let d = -3; d <= 3; d++) {
@@ -1025,49 +567,29 @@ function detectPeaks(parsed, mode) {
     neighbors.sort((a, b) => a - b);
     return neighbors[Math.floor(neighbors.length / 2)];
   }
-
   function isLocalMax(idx) {
     const v = p[idx];
     const left = idx > 0 ? p[idx - 1] : -Infinity;
     const right = idx < p.length - 1 ? p[idx + 1] : -Infinity;
     return v >= left && v >= right && (v > left || v > right);
   }
-
   const peaks = [];
   for (let i = 0; i < masses.length; i++) {
     const val = p[i];
     if (val <= 0) continue;
     if (val < THRESHOLDS.minIntensity) continue;
     if (!isLocalMax(i)) continue;
-
     const bg = localBackground(i);
     const prominence = bg > 0 ? val / bg : (val > THRESHOLDS.minIntensity ? Infinity : 0);
-
     if (prominence >= THRESHOLDS.peakProminence) {
-      peaks.push({
-        mass: masses[i],
-        value: val,
-        background: bg,
-        prominence,
-        scan: scan.scan,
-        time: scan.time
-      });
+      peaks.push({ mass: masses[i], value: val, background: bg, prominence, scan: scan.scan, time: scan.time });
     }
   }
-
   peaks.sort((a, b) => b.prominence - a.prominence);
   return peaks;
 }
 
-// ============================================================
-// 5. ISOTOPENKORREKTUR
-// ============================================================
-const ISOTOPE_ABUNDANCE = {
-  '13C': 0.0107,
-  '18O': 0.0020,
-  '34S': 0.0421
-};
-
+const ISOTOPE_ABUNDANCE = { '13C': 0.0107, '18O': 0.0020, '34S': 0.0421 };
 function parseFormula(formula) {
   const counts = {};
   const re = /([A-Z][a-z]?)(\d*)/g;
@@ -1079,17 +601,11 @@ function parseFormula(formula) {
   }
   return counts;
 }
-
 function theoreticalIsotopePattern(formula) {
   const c = parseFormula(formula);
-  const nC = c.C || 0;
-  const nO = c.O || 0;
-  const nS = c.S || 0;
-  const m1 = nC * ISOTOPE_ABUNDANCE['13C'];
-  const m2 = nO * ISOTOPE_ABUNDANCE['18O'] + nS * ISOTOPE_ABUNDANCE['34S'];
-  return { m1, m2 };
+  const nC = c.C || 0, nO = c.O || 0, nS = c.S || 0;
+  return { m1: nC * ISOTOPE_ABUNDANCE['13C'], m2: nO * ISOTOPE_ABUNDANCE['18O'] + nS * ISOTOPE_ABUNDANCE['34S'] };
 }
-
 function correctIsotopes(spectrum, candidate) {
   const pattern = theoreticalIsotopePattern(candidate.formula);
   const corrected = { ...spectrum };
@@ -1097,31 +613,23 @@ function correctIsotopes(spectrum, candidate) {
     const mass = parseFloat(massStr);
     const base = spectrum[mass] || 0;
     if (base <= 0) continue;
-    if (corrected[mass + 1] !== undefined) {
+    if (corrected[mass + 1] !== undefined)
       corrected[mass + 1] = Math.max(0, corrected[mass + 1] - base * pattern.m1 * rel);
-    }
-    if (corrected[mass + 2] !== undefined) {
+    if (corrected[mass + 2] !== undefined)
       corrected[mass + 2] = Math.max(0, corrected[mass + 2] - base * pattern.m2 * rel);
-    }
   }
   return corrected;
 }
 
-// ============================================================
-// 6. CHEMISCHE ZUORDNUNG
-// ============================================================
 function analyzeCompounds(parsed, mode) {
   const { masses, scans } = parsed;
   const spec = SPEC[mode];
   const scan = scans[scans.length - 1];
   const p = scan.pressures;
-
   const massToIdx = new Map();
   masses.forEach((m, i) => massToIdx.set(m, i));
-
   const spectrumMap = {};
   masses.forEach((m, i) => { spectrumMap[m] = p[i]; });
-
   function localBackground(mass) {
     const idx = massToIdx.get(mass);
     if (idx === undefined) return 0;
@@ -1135,32 +643,24 @@ function analyzeCompounds(parsed, mode) {
     neighbors.sort((a, b) => a - b);
     return neighbors[Math.floor(neighbors.length / 2)];
   }
-
   function isElevated(mass, valueOverride, compThresholds) {
     const idx = massToIdx.get(mass);
     if (idx === undefined) return false;
     const val = valueOverride !== undefined ? valueOverride : p[idx];
     if (val <= 0) return false;
-
     const bgFactor = compThresholds?.backgroundFactor ?? THRESHOLDS.peakProminence;
     const detLimit = compThresholds?.detectionLimit ?? THRESHOLDS.minIntensity;
-
     const bg = localBackground(mass);
     if (spec.globalLimit && val >= spec.globalLimit) return true;
     if (spec.highMassLimit && mass > spec.highMassMin && val >= spec.highMassLimit) return true;
     return (val > bg * bgFactor) && (val > detLimit);
   }
-
   const found = [];
-
   for (const comp of COMPOUNDS) {
     if (comp.enabled === false) continue;
-
     const correctedSpec = correctIsotopes(spectrumMap, comp);
     const hits = [];
-    let score = 0;
-    let maxRatio = 0;
-
+    let score = 0, maxRatio = 0;
     for (const [massStr, rel] of Object.entries(comp.masses)) {
       const mass = parseFloat(massStr);
       const idx = massToIdx.get(mass);
@@ -1175,48 +675,28 @@ function analyzeCompounds(parsed, mode) {
         maxRatio = Math.max(maxRatio, ratio);
       }
     }
-
     if (hits.length === 0) continue;
-
     const mainFragments = Object.values(comp.masses).filter(r => r >= 0.1).length;
     const hitCount = hits.filter(h => h.rel >= 0.1).length;
     const confidence = mainFragments > 0 ? hitCount / mainFragments : 0;
-
     if (confidence >= THRESHOLDS.confidence || maxRatio > 50) {
-      found.push({
-        ...comp,
-        hits,
-        score,
-        confidence,
-        maxRatio,
-        level: confidence >= 0.75 ? 'high' : (confidence >= 0.5 ? 'medium' : 'low')
-      });
+      found.push({ ...comp, hits, score, confidence, maxRatio,
+        level: confidence >= 0.75 ? 'high' : (confidence >= 0.5 ? 'medium' : 'low') });
     }
   }
-
   found.sort((a, b) => b.confidence - a.confidence || b.score - a.score);
   return found;
 }
 
-// ============================================================
-// 7. TREND-ANALYSE
-// ============================================================
 function analyzeTrend(parsed, targetMasses) {
   const { masses, scans } = parsed;
   const massToIdx = new Map();
   masses.forEach((m, i) => massToIdx.set(m, i));
-
   const trends = [];
   for (const mass of targetMasses) {
     const idx = massToIdx.get(mass);
     if (idx === undefined) continue;
-
-    const values = scans.map(s => ({
-      scan: s.scan,
-      time: s.time,
-      pressure: s.pressures[idx]
-    }));
-
+    const values = scans.map(s => ({ scan: s.scan, time: s.time, pressure: s.pressures[idx] }));
     const n = values.length;
     const sumX = values.reduce((a, v, i) => a + i, 0);
     const sumY = values.reduce((a, v) => a + v.pressure, 0);
@@ -1224,38 +704,25 @@ function analyzeTrend(parsed, targetMasses) {
     const sumX2 = values.reduce((a, v, i) => a + i * i, 0);
     const denom = n * sumX2 - sumX * sumX;
     const slope = denom !== 0 ? (n * sumXY - sumX * sumY) / denom : 0;
-
     const first = values[0].pressure;
     const last = values[values.length - 1].pressure;
     const changePercent = first > 0 ? ((last - first) / first * 100) : 0;
-
-    trends.push({
-      mass,
-      values,
-      slope,
-      changePercent,
-      direction: slope > 0 ? 'steigend' : (slope < 0 ? 'fallend' : 'stabil')
-    });
+    trends.push({ mass, values, slope, changePercent,
+      direction: slope > 0 ? 'steigend' : (slope < 0 ? 'fallend' : 'stabil') });
   }
   return trends;
 }
 
-// ============================================================
-// 8. MSP-PARSER
-// ============================================================
 function parseMSP(text) {
   const records = [];
   const blocks = text.split(/\r?\n\s*\r?\n/);
-
   for (const block of blocks) {
     const lines = block.split(/\r?\n/);
     const record = { name: null, formula: null, peaks: [] };
     let inPeaks = false;
-
     for (const line of lines) {
       const trimmed = line.trim();
       if (!trimmed) continue;
-
       if (!inPeaks) {
         const m = trimmed.match(/^([A-Za-z ]+):\s*(.*)$/);
         if (m) {
@@ -1267,7 +734,6 @@ function parseMSP(text) {
           continue;
         }
       }
-
       const peakMatch = trimmed.match(/^([\d.]+)\s+([\d.eE+-]+)/);
       if (peakMatch) {
         const mass = parseFloat(peakMatch[1]);
@@ -1277,10 +743,7 @@ function parseMSP(text) {
         }
       }
     }
-
-    if (record.name && record.peaks.length > 0) {
-      records.push(record);
-    }
+    if (record.name && record.peaks.length > 0) records.push(record);
   }
   return records;
 }
@@ -1290,42 +753,58 @@ function mspToCompounds(records) {
   for (const rec of records) {
     const maxInt = Math.max(...rec.peaks.map(p => p.intensity));
     if (maxInt <= 0) continue;
-
     const masses = {};
     for (const peak of rec.peaks) {
       const rel = peak.intensity / maxInt;
-      if (rel >= 0.01) {
-        masses[peak.mass] = rel;
-      }
+      if (rel >= 0.01) masses[peak.mass] = rel;
     }
-
     if (Object.keys(masses).length < 2) continue;
-
     compounds.push({
-      name: rec.name,
-      formula: rec.formula || '',
-      masses,
-      category: 'imported',
-      enabled: true
+      name: rec.name, formula: rec.formula || '', masses,
+      category: 'imported', enabled: true
     });
   }
   return compounds;
 }
 
+function isOverLimit(mass, value) {
+  const spec = SPEC[currentMode];
+  if (spec.globalLimit && value >= spec.globalLimit) return true;
+  if (spec.highMassLimit && mass > spec.highMassMin && value >= spec.highMassLimit) return true;
+  return false;
+}
+
 // ============================================================
-// 9. VISUALISIERUNG
+// Plot-Konfiguration: Y-Achse als wissenschaftliche Notation
 // ============================================================
+const Y_AXIS_CONFIG = {
+  type: 'log',
+  title: 'Partialdruck (mBar)',
+  gridcolor: '#30363d',
+  zerolinecolor: '#484f58',
+  tickfont: { color: '#8b949e', family: 'ui-monospace, monospace' },
+  tickformat: '.1e',       // 1.0e-9, 1.0e-10, ...
+  exponentformat: 'e',     // e-Notation statt SI-Präfixe
+  dtick: 1,                // jede Dekade ein Tick
+  showexponent: 'all'
+};
+
+const X_AXIS_CONFIG = {
+  title: 'Masse (amu)',
+  gridcolor: '#30363d',
+  zerolinecolor: '#484f58',
+  tickfont: { color: '#8b949e', family: 'ui-monospace, monospace' }
+};
+
 function plotData(parsed, mode, violations, compounds, peaks) {
   const { masses, scans } = parsed;
   const spec = SPEC[mode];
   const scan = scans[scans.length - 1];
   const y = scan.pressures.map(v => v > 0 ? v : 1e-16);
-
   const compoundMasses = new Set();
   compounds.forEach(c => c.hits.forEach(h => compoundMasses.add(h.mass)));
   const violationMasses = new Set(violations.map(v => v.mass));
   const peakMasses = new Set(peaks.map(p => p.mass));
-
   const colors = masses.map(m => {
     if (violationMasses.has(m)) return '#f85149';
     if (peakMasses.has(m)) return '#3fb950';
@@ -1333,16 +812,32 @@ function plotData(parsed, mode, violations, compounds, peaks) {
     if (m >= 54 && m <= 58) return '#d29922';
     return '#58a6ff';
   });
-
-  const trace = {
+  const mainTrace = {
     x: masses, y, type: 'bar', marker: { color: colors },
     name: `Scan ${scan.scan}`,
     hovertemplate: 'Masse %{x} amu<br>%{y:.3e} mBar<extra></extra>'
   };
 
-  const shapes = [];
-  const annotations = [];
+  const traces = [mainTrace];
 
+  if (comparisonParsed) {
+    const compScan = comparisonParsed.scans[comparisonParsed.scans.length - 1];
+    const allMasses = [...new Set([...masses, ...comparisonParsed.masses])].sort((a,b) => a-b);
+    const compY = allMasses.map(m => {
+      const idx = comparisonParsed.masses.indexOf(m);
+      if (idx < 0) return null;
+      const v = compScan.pressures[idx];
+      return v > 0 ? v : 1e-16;
+    });
+    traces.push({
+      x: allMasses, y: compY, type: 'bar',
+      marker: { color: 'rgba(210,153,34,0.5)' },
+      name: 'Vergleich',
+      hovertemplate: 'Vergleich<br>Masse %{x}<br>%{y:.3e} mBar<extra></extra>'
+    });
+  }
+
+  const shapes = [], annotations = [];
   if (spec.highMassLimit) {
     shapes.push({
       type: 'line', x0: spec.highMassMin, x1: 200,
@@ -1367,40 +862,78 @@ function plotData(parsed, mode, violations, compounds, peaks) {
       showarrow: false, font: { color: '#d29922', size: 10 }, yshift: 10
     });
   }
-
   const layout = {
-    paper_bgcolor: '#0d1117',
-    plot_bgcolor: '#0d1117',
+    paper_bgcolor: '#0d1117', plot_bgcolor: '#0d1117',
     font: { color: '#e6edf3', family: 'ui-monospace, monospace', size: 11 },
-    yaxis: {
-      type: 'log',
-      title: 'Partialdruck (mBar)',
-      gridcolor: '#30363d',
-      zerolinecolor: '#484f58',
-      tickfont: { color: '#8b949e' }
-    },
-    xaxis: {
-      title: 'Masse (amu)',
-      gridcolor: '#30363d',
-      zerolinecolor: '#484f58',
-      tickfont: { color: '#8b949e' }
-    },
-    margin: { t: 20, r: 20, b: 50, l: 60 },
-    shapes, annotations,
-    hovermode: 'closest'
+    yaxis: Y_AXIS_CONFIG,
+    xaxis: X_AXIS_CONFIG,
+    margin: { t: 20, r: 20, b: 50, l: 80 },
+    shapes, annotations, hovermode: 'closest',
+    barmode: 'overlay'
   };
-  Plotly.newPlot('plot', [trace], layout, { responsive: true });
+  Plotly.newPlot('plot', traces, layout, { responsive: true });
 }
 
-// ============================================================
-// 10. RENDERING
-// ============================================================
-let currentViolations = [];
-let currentCompounds = [];
-let currentTrends = [];
-let currentPeaks = [];
-let currentParsed = null;
-let currentMode = 'cold';
+function plotDiff(parsed, comparison) {
+  const scan = parsed.scans[parsed.scans.length - 1];
+  const compScan = comparison.scans[comparison.scans.length - 1];
+  const allMasses = [...new Set([...parsed.masses, ...comparison.masses])].sort((a,b) => a-b);
+  const diffY = allMasses.map(m => {
+    const idxA = parsed.masses.indexOf(m);
+    const idxB = comparison.masses.indexOf(m);
+    const vA = idxA >= 0 ? scan.pressures[idxA] : 0;
+    const vB = idxB >= 0 ? compScan.pressures[idxB] : 0;
+    return vA - vB;
+  });
+  const colors = diffY.map(v => v >= 0 ? '#f85149' : '#58a6ff');
+  const trace = {
+    x: allMasses, y: diffY, type: 'bar', marker: { color: colors },
+    name: 'Differenz (A − B)',
+    hovertemplate: 'Masse %{x}<br>Δ %{y:.3e} mBar<extra></extra>'
+  };
+  const layout = {
+    paper_bgcolor: '#0d1117', plot_bgcolor: '#0d1117',
+    font: { color: '#e6edf3', family: 'ui-monospace, monospace', size: 11 },
+    yaxis: {
+      title: 'Δ Partialdruck (mBar)',
+      gridcolor: '#30363d',
+      zerolinecolor: '#484f58',
+      tickfont: { color: '#8b949e', family: 'ui-monospace, monospace' },
+      tickformat: '.1e',
+      exponentformat: 'e'
+    },
+    xaxis: X_AXIS_CONFIG,
+    margin: { t: 20, r: 20, b: 50, l: 80 },
+    shapes: [{
+      type: 'line', x0: 0, x1: 200, y0: 0, y1: 0,
+      line: { color: '#8b949e', width: 1 }
+    }]
+  };
+  Plotly.newPlot('diffPlot', [trace], layout, { responsive: true });
+}
+
+function plotWithLibraryOverlay(compoundName) {
+  const comp = COMPOUNDS.find(c => c.name === compoundName);
+  if (!comp || !currentParsed) return;
+  const scan = currentParsed.scans[currentParsed.scans.length - 1];
+  const maxMeasured = Math.max(...scan.pressures.filter(v => v > 0));
+  const maxLib = Math.max(...Object.values(comp.masses));
+  const libY = currentParsed.masses.map(m => {
+    const rel = comp.masses[m];
+    if (rel === undefined) return null;
+    return (rel / maxLib) * maxMeasured * 0.8;
+  });
+  Plotly.addTrace('plot', {
+    x: currentParsed.masses, y: libY,
+    mode: 'lines', line: { color: '#3fb950', width: 2, dash: 'dot' },
+    name: `NIST: ${comp.name}`,
+    connectgaps: false,
+    hovertemplate: `NIST ${comp.name}<br>Masse %{x}<br>%{y:.3e} mBar<extra></extra>`
+  });
+}
+
+let currentViolations = [], currentCompounds = [], currentTrends = [], currentPeaks = [];
+let currentParsed = null, currentMode = 'cold', comparisonParsed = null;
 
 function renderAll(parsed, mode, violations, compounds, peaks) {
   const spec = SPEC[mode];
@@ -1412,95 +945,72 @@ function renderAll(parsed, mode, violations, compounds, peaks) {
   document.getElementById('tableCard').style.display = 'block';
   document.getElementById('exportCard').style.display = 'block';
 
-  // Status bar update
   document.getElementById('statusMode').textContent = spec.label;
   document.getElementById('statusFile').textContent = `${parsed.scans.length} Scans · ${parsed.masses.length} Massen`;
   const badge = document.getElementById('statusBadge');
-  const hasViolations = violations.length > 0;
-  if (hasViolations) {
-    badge.textContent = 'NICHT KONFORM';
-    badge.className = 'status-badge fail';
+  if (violations.length > 0) {
+    badge.textContent = 'NICHT KONFORM'; badge.className = 'status-badge fail';
   } else {
-    badge.textContent = 'KONFORM';
-    badge.className = 'status-badge ok';
+    badge.textContent = 'KONFORM'; badge.className = 'status-badge ok';
   }
 
-  // Summary
-  const scan = parsed.scans[parsed.scans.length - 1];
   let summaryHTML = `<div class="summary-grid">`;
-  summaryHTML += `<div class="summary-item">
-    <div class="s-label">Messungsart</div>
-    <div class="s-value">${spec.label}</div>
-  </div>`;
-  summaryHTML += `<div class="summary-item">
-    <div class="s-label">Scans</div>
-    <div class="s-value">${parsed.scans.length}</div>
-  </div>`;
-  summaryHTML += `<div class="summary-item">
-    <div class="s-label">Massen</div>
-    <div class="s-value">${parsed.masses.length} amu</div>
-  </div>`;
+  summaryHTML += `<div class="summary-item"><div class="s-label">Messungsart</div><div class="s-value">${spec.label}</div></div>`;
+  summaryHTML += `<div class="summary-item"><div class="s-label">Scans</div><div class="s-value">${parsed.scans.length}</div></div>`;
+  summaryHTML += `<div class="summary-item"><div class="s-label">Massen</div><div class="s-value">${parsed.masses.length} amu</div></div>`;
   if (spec.highMassLimit) {
     const n = violations.filter(v => v.reason.includes('amu')).length;
-    summaryHTML += `<div class="summary-item">
-      <div class="s-label">&gt;${spec.highMassMin} amu (Limit ${spec.highMassLimit.toExponential(1)})</div>
-      <div class="s-value ${n ? 'fail' : 'ok'}">${n ? `${n} Verletzungen` : 'OK'}</div>
-    </div>`;
+    summaryHTML += `<div class="summary-item"><div class="s-label">&gt;${spec.highMassMin} amu (Limit ${spec.highMassLimit.toExponential(1)})</div><div class="s-value ${n ? 'fail' : 'ok'}">${n ? `${n} Verletzungen` : 'OK'}</div></div>`;
   }
-  summaryHTML += `<div class="summary-item">
-    <div class="s-label">Erkannte Peaks</div>
-    <div class="s-value">${peaks.length}</div>
-  </div>`;
+  summaryHTML += `<div class="summary-item"><div class="s-label">Erkannte Peaks</div><div class="s-value">${peaks.length}</div></div>`;
   summaryHTML += `</div>`;
   document.getElementById('summaryContent').innerHTML = summaryHTML;
 
-  // Peak-Liste
   if (peaks.length === 0) {
-    document.getElementById('peaksContent').innerHTML =
-      '<p class="status-muted">Keine Peaks über der Prominenz-Schwelle erkannt.</p>';
+    document.getElementById('peaksContent').innerHTML = '<p class="status-muted">Keine Peaks über der Prominenz-Schwelle erkannt.</p>';
   } else {
     const items = peaks.slice(0, 20).map(p => `
       <div class="peak-item">
         <div class="p-mass">Mass ${p.mass.toFixed(1)}</div>
         <div class="p-value">${p.value.toExponential(2)} mBar</div>
         <div class="p-prom">Prominenz: ${p.prominence === Infinity ? '>999×' : p.prominence.toFixed(1) + '×'}</div>
-      </div>
-    `).join('');
+      </div>`).join('');
     document.getElementById('peaksContent').innerHTML =
-      `<div class="peak-list">${items}</div>
-       ${peaks.length > 20 ? `<p class="hint">… und ${peaks.length - 20} weitere Peaks</p>` : ''}`;
+      `<div class="peak-list">${items}</div>${peaks.length > 20 ? `<p class="hint">… und ${peaks.length - 20} weitere Peaks</p>` : ''}`;
   }
 
-  // Chemische Zuordnung
-  if (compounds.length === 0) {
+  const significantCompounds = compounds.filter(c =>
+    c.hits.some(h => isOverLimit(h.mass, h.value))
+  );
+
+  if (significantCompounds.length === 0) {
     document.getElementById('compoundsContent').innerHTML =
-      '<p class="status-muted">Keine chemisch auffälligen Muster gefunden.</p>';
+      '<p class="status-ok">Alle Massen innerhalb der Spezifikation. Keine chemische Korrelation erforderlich.</p>';
   } else {
-    const cards = compounds.map(c => {
+    const cards = significantCompounds.map(c => {
       const cls = c.level === 'high' ? 'high' : (c.level === 'medium' ? 'medium' : 'low');
       const confLabel = c.level === 'high' ? 'STARK' : (c.level === 'medium' ? 'MÖGLICH' : 'SCHWACH');
-      const badge = c.level === 'high' ? 'badge-fail' : (c.level === 'medium' ? 'badge-warn' : 'badge-info');
-      const massList = c.hits.map(h => `${h.mass.toFixed(0)} (${h.value.toExponential(2)})`).join(' · ');
-      return `
-        <div class="compound-card ${cls}">
-          <div class="compound-header">
-            <div>
-              <span class="compound-name">${c.name}</span>
-              <span class="compound-formula">${c.formula}</span>
-            </div>
-            <span class="badge ${badge}">${confLabel}</span>
-          </div>
-          <div class="compound-meta">
-            Kategorie: ${c.category} · Konfidenz: ${(c.confidence * 100).toFixed(0)}% · max. Anreicherung: ${c.maxRatio > 100 ? '>100×' : c.maxRatio.toFixed(1) + '×'}
-          </div>
-          <div class="compound-fragments">Fragmente: ${massList}</div>
+      const badgeCls = c.level === 'high' ? 'badge-fail' : (c.level === 'medium' ? 'badge-warn' : 'badge-info');
+      const massList = c.hits.map(h => {
+        const over = isOverLimit(h.mass, h.value);
+        const span = over ? `<span class="hit-over">${h.mass.toFixed(0)} (${h.value.toExponential(2)})</span>` : `${h.mass.toFixed(0)} (${h.value.toExponential(2)})`;
+        return span;
+      }).join(' · ');
+      return `<div class="compound-card ${cls}">
+        <div class="compound-header">
+          <div><span class="compound-name">${c.name}</span><span class="compound-formula">${c.formula}</span></div>
+          <span class="badge ${badgeCls}">${confLabel}</span>
         </div>
-      `;
+        <div class="compound-meta">Kategorie: ${c.category} · Konfidenz: ${(c.confidence * 100).toFixed(0)}% · max. Anreicherung: ${c.maxRatio > 100 ? '>100×' : c.maxRatio.toFixed(1) + '×'}</div>
+        <div class="compound-fragments">Fragmente: ${massList}</div>
+        <div class="compound-actions">
+          <button class="btn-small" onclick="plotWithLibraryOverlay('${c.name.replace(/'/g, "\\'")}')">NIST-Spektrum anzeigen</button>
+        </div>
+      </div>`;
     }).join('');
     document.getElementById('compoundsContent').innerHTML = cards;
   }
 
-  // Tabelle Verletzungen
   const seen = new Set();
   const rows = violations
     .filter(v => { const k = `${v.mass}`; if (seen.has(k)) return false; seen.add(k); return true; })
@@ -1511,24 +1021,60 @@ function renderAll(parsed, mode, violations, compounds, peaks) {
       <td class="num">${v.limit.toExponential(1)}</td>
       <td><span class="badge badge-fail">FAIL</span></td>
     </tr>`).join('');
-
   document.getElementById('tableContent').innerHTML = rows
-    ? `<table class="data-table">
-         <thead><tr><th>Masse</th><th class="num">Gemessen (mBar)</th><th class="num">Limit (mBar)</th><th>Status</th></tr></thead>
-         <tbody>${rows}</tbody>
-       </table>`
+    ? `<table class="data-table"><thead><tr><th>Masse</th><th class="num">Gemessen (mBar)</th><th class="num">Limit (mBar)</th><th>Status</th></tr></thead><tbody>${rows}</tbody></table>`
     : '<p class="status-ok">Keine Grenzwertverletzungen.</p>';
 
   plotData(parsed, mode, violations, compounds, peaks);
+  if (comparisonParsed) {
+    document.getElementById('btnToggleDiff').style.display = 'inline-block';
+  } else {
+    document.getElementById('btnToggleDiff').style.display = 'none';
+  }
 }
 
 function renderTrends(trends) {
   if (!trends.length) {
-    document.getElementById('trendContent').innerHTML =
-      '<p class="status-muted">Keine Trenddaten verfügbar.</p>';
+    document.getElementById('trendContent').innerHTML = '<p class="status-muted">Keine Trenddaten verfügbar.</p>';
     return;
   }
-  const html = trends.map(t => {
+
+  const relevant = trends.filter(t => {
+    if (t.direction === 'steigend') return true;
+    const lastVal = t.values[t.values.length - 1].pressure;
+    if (isOverLimit(t.mass, lastVal)) return true;
+    return false;
+  });
+
+  if (relevant.length === 0) {
+    document.getElementById('trendContent').innerHTML =
+      '<p class="status-ok">Keine steigenden oder grenzwertüberschreitenden Massen im Trend.</p>';
+    return;
+  }
+
+  const traces = relevant.map(t => ({
+    x: t.values.map(v => v.scan),
+    y: t.values.map(v => v.pressure),
+    mode: 'lines+markers',
+    name: `Mass ${t.mass}`,
+    hovertemplate: `Mass ${t.mass}<br>Scan %{x}<br>%{y:.3e} mBar<extra></extra>`
+  }));
+
+  const layout = {
+    paper_bgcolor: '#0d1117', plot_bgcolor: '#0d1117',
+    font: { color: '#e6edf3', family: 'ui-monospace, monospace', size: 11 },
+    yaxis: Y_AXIS_CONFIG,
+    xaxis: {
+      title: 'Scan',
+      gridcolor: '#30363d',
+      zerolinecolor: '#484f58',
+      tickfont: { color: '#8b949e', family: 'ui-monospace, monospace' }
+    },
+    margin: { t: 20, r: 20, b: 50, l: 80 },
+    legend: { font: { color: '#8b949e', size: 10 }, bgcolor: 'rgba(0,0,0,0)' }
+  };
+
+  const textListHTML = trends.map(t => {
     const arrow = t.direction === 'steigend' ? '▲' : (t.direction === 'fallend' ? '▼' : '–');
     const cls = t.direction === 'steigend' ? 'up' : (t.direction === 'fallend' ? 'down' : 'stable');
     const vals = t.values.map(v => v.pressure.toExponential(1)).join(' → ');
@@ -1538,12 +1084,14 @@ function renderTrends(trends) {
       <span class="trend-values">${vals}</span>
     </div>`;
   }).join('');
-  document.getElementById('trendContent').innerHTML = html;
+
+  document.getElementById('trendContent').innerHTML =
+    `<div id="trendPlot"></div>
+     <details><summary>Alle Massen als Tabelle</summary>${textListHTML}</details>`;
+
+  Plotly.newPlot('trendPlot', traces, layout, { responsive: true });
 }
 
-// ============================================================
-// 11. EXPORT
-// ============================================================
 function exportCSV() {
   if (!currentParsed) return;
   const lines = [];
@@ -1551,27 +1099,16 @@ function exportCSV() {
   lines.push(`Messungsart,${SPEC[currentMode].label}`);
   lines.push(`Datum,${new Date().toISOString()}`);
   lines.push('');
-  lines.push('PEAKS');
-  lines.push('Masse;Wert;Untergrund;Prominenz');
-  currentPeaks.forEach(p => {
-    lines.push(`${p.mass};${p.value.toExponential(3)};${p.background.toExponential(3)};${p.prominence === Infinity ? 'inf' : p.prominence.toFixed(2)}`);
-  });
-  lines.push('');
-  lines.push('VERLETZUNGEN');
-  lines.push('Masse;Gemessen;Limit;Grund');
-  currentViolations.forEach(v => {
-    lines.push(`${v.mass};${v.pressure.toExponential(3)};${v.limit.toExponential(1)};${v.reason}`);
-  });
-  lines.push('');
-  lines.push('CHEMISCHE ZUORDNUNG');
-  lines.push('Verbindung;Formel;Konfidenz;Fragmente');
+  lines.push('PEAKS'); lines.push('Masse;Wert;Untergrund;Prominenz');
+  currentPeaks.forEach(p => lines.push(`${p.mass};${p.value.toExponential(3)};${p.background.toExponential(3)};${p.prominence === Infinity ? 'inf' : p.prominence.toFixed(2)}`));
+  lines.push(''); lines.push('VERLETZUNGEN'); lines.push('Masse;Gemessen;Limit;Grund');
+  currentViolations.forEach(v => lines.push(`${v.mass};${v.pressure.toExponential(3)};${v.limit.toExponential(1)};${v.reason}`));
+  lines.push(''); lines.push('CHEMISCHE ZUORDNUNG'); lines.push('Verbindung;Formel;Konfidenz;Fragmente');
   currentCompounds.forEach(c => {
     const frags = c.hits.map(h => `${h.mass}(${h.value.toExponential(2)})`).join(', ');
     lines.push(`${c.name};${c.formula};${c.level};${frags}`);
   });
-  lines.push('');
-  lines.push('TREND');
-  lines.push('Masse;Richtung;Änderung %;Werte');
+  lines.push(''); lines.push('TREND'); lines.push('Masse;Richtung;Änderung %;Werte');
   currentTrends.forEach(t => {
     const vals = t.values.map(v => v.pressure.toExponential(2)).join(' → ');
     lines.push(`${t.mass};${t.direction};${t.changePercent.toFixed(1)};${vals}`);
@@ -1589,9 +1126,7 @@ function loadScript(src) {
   return new Promise((resolve, reject) => {
     if (document.querySelector(`script[src="${src}"]`)) return resolve();
     const s = document.createElement('script');
-    s.src = src;
-    s.onload = resolve;
-    s.onerror = reject;
+    s.src = src; s.onload = resolve; s.onerror = reject;
     document.head.appendChild(s);
   });
 }
@@ -1612,37 +1147,21 @@ async function exportPDF() {
   doc.setFontSize(10);
   doc.text(`Messungsart: ${SPEC[currentMode].label}`, 14, 28);
   doc.text(`Datum: ${new Date().toLocaleString('de-DE')}`, 14, 34);
-
   doc.autoTable({
     startY: 42,
     head: [['Masse', 'Gemessen', 'Limit', 'Grund']],
-    body: currentViolations.map(v => [
-      v.mass.toFixed(1),
-      v.pressure.toExponential(2),
-      v.limit.toExponential(1),
-      v.reason
-    ]),
+    body: currentViolations.map(v => [v.mass.toFixed(1), v.pressure.toExponential(2), v.limit.toExponential(1), v.reason]),
     styles: { fontSize: 8 }
   });
-
   doc.autoTable({
     startY: doc.lastAutoTable.finalY + 10,
     head: [['Verbindung', 'Formel', 'Konfidenz', 'Fragmente']],
-    body: currentCompounds.map(c => [
-      c.name,
-      c.formula,
-      c.level,
-      c.hits.map(h => h.mass.toFixed(0)).join(', ')
-    ]),
+    body: currentCompounds.map(c => [c.name, c.formula, c.level, c.hits.map(h => h.mass.toFixed(0)).join(', ')]),
     styles: { fontSize: 8 }
   });
-
   doc.save(`RGA_Auswertung_${new Date().toISOString().slice(0,10)}.pdf`);
 }
 
-// ============================================================
-// 12. BIBLIOTHEK & SCHWELLWERTE
-// ============================================================
 async function loadCompoundLibrary(url = 'compounds.json') {
   try {
     const res = await fetch(url);
@@ -1671,19 +1190,14 @@ function writeThresholdsToUI() {
   document.getElementById('thConfidence').value = THRESHOLDS.confidence;
 }
 
-// ============================================================
-// 13. STATE & EVENTS
-// ============================================================
 function setMode(mode) {
   currentMode = mode;
   document.getElementById('btnCold').classList.toggle('active', mode === 'cold');
   document.getElementById('btnWarm').classList.toggle('active', mode === 'warm');
   const hint = document.getElementById('modeHint');
-  if (mode === 'cold') {
-    hint.textContent = 'Kalte Messung: Grenzwert für Massen > 50 amu ist 2×10⁻¹⁰ mBar.';
-  } else {
-    hint.textContent = 'Warme Messung: Grenzwert für Massen > 50 amu ist 3×10⁻⁹ mBar.';
-  }
+  hint.textContent = mode === 'cold'
+    ? 'Kalte Messung: Grenzwert für Massen > 50 amu ist 2×10⁻¹⁰ mBar.'
+    : 'Warme Messung: Grenzwert für Massen > 50 amu ist 3×10⁻⁹ mBar.';
   if (currentParsed) runAnalysis();
 }
 
@@ -1692,7 +1206,7 @@ function runAnalysis() {
   currentPeaks = detectPeaks(currentParsed, currentMode);
   currentViolations = checkSpec(currentParsed, currentMode);
   currentCompounds = analyzeCompounds(currentParsed, currentMode);
-  currentTrends = analyzeTrend(currentParsed, [56, 57, 28, 18, 44, 16, 17]);
+  currentTrends = analyzeTrend(currentParsed, [56, 57, 28, 18, 44, 16, 17, 73, 147, 207, 69, 47]);
   renderAll(currentParsed, currentMode, currentViolations, currentCompounds, currentPeaks);
   renderTrends(currentTrends);
 }
@@ -1728,6 +1242,42 @@ dropzone.addEventListener('drop', e => {
 });
 fileInput.addEventListener('change', e => {
   if (e.target.files.length) handleFile(e.target.files[0]);
+});
+
+document.getElementById('comparisonUpload').addEventListener('change', async e => {
+  const file = e.target.files[0];
+  if (!file) return;
+  try {
+    comparisonParsed = parseMKS(await file.text());
+    document.getElementById('comparisonInfo').style.display = 'block';
+    document.getElementById('comparisonInfo').textContent =
+      `Vergleich geladen: ${file.name} · ${comparisonParsed.scans.length} Scans`;
+    document.getElementById('btnClearComparison').style.display = 'inline-block';
+    if (currentParsed) runAnalysis();
+  } catch (err) {
+    alert('Vergleichsdatei konnte nicht geparst werden: ' + err.message);
+  }
+});
+
+document.getElementById('btnClearComparison').addEventListener('click', () => {
+  comparisonParsed = null;
+  document.getElementById('comparisonInfo').style.display = 'none';
+  document.getElementById('btnClearComparison').style.display = 'none';
+  document.getElementById('diffPlot').style.display = 'none';
+  document.getElementById('btnToggleDiff').style.display = 'none';
+  document.getElementById('comparisonUpload').value = '';
+  if (currentParsed) runAnalysis();
+});
+
+document.getElementById('btnToggleDiff').addEventListener('click', () => {
+  const diffPlot = document.getElementById('diffPlot');
+  if (!comparisonParsed) return;
+  if (diffPlot.style.display === 'none') {
+    diffPlot.style.display = 'block';
+    plotDiff(currentParsed, comparisonParsed);
+  } else {
+    diffPlot.style.display = 'none';
+  }
 });
 
 document.getElementById('libUpload').addEventListener('change', async e => {
